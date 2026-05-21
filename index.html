@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Անգլերենի ուսուցման չատբոտ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HEADER -->
+    <header class="hdr">
+      <div class="hdr-left">
+        <button id="menuToggle" class="hdr-btn">☰</button>
+      </div>
+      <div class="hdr-title">Անգլերենի ուսուցման չատբոտ</div>
+      <div class="hdr-right">
+        <div id="modeBadge" class="mode-badge hidden"></div>
+      </div>
+    </header>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <span id="sbWords">📊 0 բառ</span>
+      <span id="sbStreak">🔥 1 օր</span>
+      <span id="sbLevel">🎯 Հեշտ</span>
+      <span id="sbCategory">🗂️ Ամբողջ</span>
+    </div>
+
+    <!-- CHAT AREA -->
+    <div id="chat" class="chat"></div>
+
+    <!-- INPUT AREA -->
+    <div class="inp-area">
+      <input type="text" id="msgInput" placeholder="Գրեք հաղորդագրություն...">
+      <button id="sendBtn">➤</button>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div id="sideOverlay" class="side-overlay"></div>
+  <div id="sidebar" class="sidebar">
+
+    <div class="sidebar-header">
+      <div class="sidebar-logo">🇬🇧 Անգլերեն</div>
+      <button id="sideClose" class="side-close">✕</button>
+    </div>
+
+    <div class="sidebar-tabs">
+      <button class="stab active" data-tab="modes">Ռեժիմներ</button>
+      <button class="stab" data-tab="levels">Մակարդակ</button>
+      <button class="stab" data-tab="categories">Թեմա</button>
+      <button class="stab" data-tab="stats">Վիճակագրություն</button>
+      <button class="stab" data-tab="rarity">Ոճեր</button>
+    </div>
+
+    <!-- Modes Tab -->
+    <div id="tab-modes" class="stab-panel active">
+      <div class="tab-hint">Ընտրեք սովորելու ռեժիմը</div>
+      
+      <div class="mode-card" data-action="vocab">
+        <span class="mode-icon">📚</span>
+        <div class="mode-info">
+          <strong>Բառարան</strong>
+          <small>Նոր բառեր + ձայնային արտասանություն</small>
+        </div>
+      </div>
+
+      <div class="mode-card" data-action="flashcard">
+        <span class="mode-icon">🃏</span>
+        <div class="mode-info">
+          <strong>Ֆլեշ-քարտեր</strong>
+          <small>Կրկնեք սովորած բառերը</small>
+        </div>
+      </div>
+
+      <div class="mode-card" data-action="grammar">
+        <span class="mode-icon">✍️</span>
+        <div class="mode-info">
+          <strong>Քերականություն</strong>
+          <small>Վարժություններ և թեստեր</small>
+        </div>
+      </div>
+
+      <div class="mode-card" data-action="translate">
+        <span class="mode-icon">🔤</span>
+        <div class="mode-info">
+          <strong>Թարգմանություն</strong>
+          <small>Հայերեն ↔ Անգլերեն</small>
+        </div>
+      </div>
+
+      <div class="mode-card" data-action="game">
+        <span class="mode-icon">🎮</span>
+        <div class="mode-info">
+          <strong>Խաղ</strong>
+          <small>Մրցեք և սովորեք զվարճանալով</small>
+        </div>
+      </div>
+
+      <div class="mode-card" data-action="stop">
+        <span class="mode-icon">⏹️</span>
+        <div class="mode-info">
+          <strong>Դադարեցնել</strong>
+          <small>Ռեժիմն անջատել</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Levels Tab -->
+    <div id="tab-levels" class="stab-panel">
+      <div class="tab-hint">Ընտրեք դժվարության մակարդակը</div>
+      
+      <div class="level-card active" data-level="easy">
+        <span class="level-dot easy"></span>
+        <div class="level-info">
+          <strong>Հեշտ</strong>
+          <small>Հիմնական բառեր և Present Simple</small>
+        </div>
+        <span class="level-check">✓</span>
+      </div>
+
+      <div class="level-card" data-level="middle">
+        <span class="level-dot middle"></span>
+        <div class="level-info">
+          <strong>Միջին</strong>
+          <small>Present Continuous և այլ ժամանակներ</small>
+        </div>
+        <span class="level-check">✓</span>
+      </div>
+
+      <div class="level-card" data-level="hard">
+        <span class="level-dot hard"></span>
+        <div class="level-info">
+          <strong>Բարդ</strong>
+          <small>Conditionals</small>
+        </div>
+        <span class="level-check">✓</span>
+      </div>
+    </div>
+
+    <!-- Categories Tab -->
+    <div id="tab-categories" class="stab-panel">
+      <div class="tab-hint">Ընտրեք բառերի թեման</div>
+      <div id="categoryCards" class="category-cards"></div>
+    </div>
+
+    <!-- Stats Tab -->
+    <div id="tab-stats" class="stab-panel">
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statToday">0</div>
+          <div class="stat-label">Այսօր</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statStreak">1</div>
+          <div class="stat-label">Օր շարունակական</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-label">Ընդամենը</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statLevel">Հեշտ</div>
+          <div class="stat-label">Մակարդակ</div>
+        </div>
+      </div>
+
+      <div class="chart-section">
+        <div class="chart-label">Շաբաթվա առաջընթաց</div>
+        <div id="chartBars" class="chart-bars"></div>
+        <div id="chartDays" class="chart-days"></div>
+      </div>
+
+      <div id="recentSection" class="recent-words">
+        <div class="recent-title">Վերջին սովորած բառերը</div>
+        <div id="recentList" class="recent-list"></div>
+      </div>
+    </div>
+
+    <!-- Rarity Tab -->
+    <div id="tab-rarity" class="stab-panel">
+      <div class="tab-hint">Հասանելի ոճեր</div>
+      <div id="rarityCards" class="rarity-cards"></div>
+      <div id="rarityProgressInfo" class="rarity-progress-info"></div>
+    </div>
+
+  </div>
+
+  <!-- RARITY UNLOCK OVERLAY -->
+  <div id="rarityOverlay" class="rarity-overlay">
+    <div class="rarity-reveal-box">
+      <div id="raritySparkles" class="rarity-sparkles"></div>
+      <span id="rarityIcon" class="rarity-icon"></span>
+      <div id="rarityTierName" class="rarity-tier-name"></div>
+      <div id="raritySubtitle" class="rarity-subtitle"></div>
+      
+      <button id="rarityCtaBtn" class="rarity-cta">Կիրառել ոճը</button>
+      <button id="rarityCtaCloseButton" class="rarity-cta-close">Փակել</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
